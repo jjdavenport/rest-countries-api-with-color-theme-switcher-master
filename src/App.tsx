@@ -1,11 +1,13 @@
 import { useState } from "react";
-import Header from "./components/header";
-import Input from "./components/input";
-import Filter from "./components/filter";
-import Summary from "./components/summary";
-import Detail from "./components/detail";
+import {
+  Input,
+  Filter,
+  Summary,
+  Detail,
+  Wrapper,
+  Header,
+} from "./components/content";
 import useData from "./hooks/data-provider";
-import Wrapper from "./components/wrapper";
 
 function App() {
   const { data, setData } = useData();
@@ -34,11 +36,7 @@ function App() {
                 <Filter regions={regions} />
               </div>
               <ul className="flex flex-col items-center gap-10 md:grid md:grid-cols-2 md:gap-12 lg:grid-cols-3 lg:grid-rows-2 lg:gap-14 xl:grid-cols-4 xl:gap-16">
-                {data
-                  .sort((a, z) => a.name.common.localeCompare(z.name.common))
-                  .map((i) => (
-                    <Summary key={i.name} data={i} onClick={() => render(i)} />
-                  ))}
+                <Summary />
               </ul>
             </>
           )}

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { getCountries } from "@yusifaliyevpro/countries";
 import backup from "../assets/data.json";
 
 const useData = () => {
@@ -6,7 +7,7 @@ const useData = () => {
 
   const fetchData = async () => {
     try {
-      const response = await fetch("https://restcountries.com/v3.1/all");
+      const response = await getCountries();
       const result = await response.json();
       setData(result);
     } catch (error) {
